@@ -1,0 +1,104 @@
+{
+  "info": {
+    "_postman_id": "7f0ddf7c-5e18-4235-9b45-be0dc125fb08",
+    "name": "http",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47123924",
+    "_collection_link": "https://go.postman.co/collection/47123924-7f0ddf7c-5e18-4235-9b45-be0dc125fb08?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "get-all-users",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "add-user",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "localhost:3000/users",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get-user-id",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"id\":5\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:3000/get-user-id",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "get-user-id"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete-user",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "update-user",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\":\"test\",\r\n    \"email\":\"test.doe@example.com\",\r\n    \"age\":25\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/user/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "user",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

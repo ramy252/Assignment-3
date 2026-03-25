@@ -24,108 +24,106 @@
 //   readStream.pipe(zlib.createGzip()).pipe(writeStream);
 // }
 
-const http = require("node:http");
-let users = [];
-let id = 0;
-const server = http.createServer((req, res) => {
-  let body = "";
-  let { url, method } = req;
-  if (url == "/user" && method == "GET") {
-    res.writeHead(200, { "Content-Type": "application/json" });
-    res.end(JSON.stringify(users));
-  } else if (url == "/user" && method == "POST") {
-    let user = "";
-    req.on("data", (chunk) => {
-      body += chunk.toString();
-    });
-    req.on("end", () => {
-      let { name, email, password } = JSON.parse(body);
-      console.log(name);
-      
-      for (let i = 0; i < users.length; i++) {
-        if (users[i].email == user.email) {
-          res.writeHead(400, { "Content-Type": "application/json" });
-          res.end(JSON.stringify({ message: "User already exists" }));
-          return;
-        }
-      }
-      if (name && email && password) {
-        id++;
-        user.id = id;
-        users.push({ id, name, email, password });
-        res.writeHead(200, { "Content-Type": "application/json" });
-        res.end(JSON.stringify({ message: "User added successfully" }));
-      } else {
-        res.writeHead(400, { "Content-Type": "application/json" });
-        res.end(JSON.stringify({ message: "Invalid user data" }));
-      }
-    });
-  } else if (url.startsWith("/user/") && method == "GET") {
-    const id = url.split("/")[2];
-    console.log(id);
+// const http = require("node:http");
+// let users = [];
+// let id = 0;
+// const server = http.createServer((req, res) => {
+//   let body = "";
+//   let { url, method } = req;
+//   if (url == "/user" && method == "GET") {
+//     res.writeHead(200, { "Content-Type": "application/json" });
+//     res.end(JSON.stringify(users));
+//   } else if (url == "/user" && method == "POST") {
+//     let user = "";
+//     req.on("data", (chunk) => {
+//       body += chunk.toString();
+//     });
+//     req.on("end", () => {
+//       let { name, email, password } = JSON.parse(body);
+//       console.log(name);
 
-    const user = users.find((user) => user.id == id);
-    if (!user) {
-      res.writeHead(404, { "Content-Type": "application/json" });
-      res.end(JSON.stringify({ message: "User not found" }));
-      return;
-    } else {
-      res.writeHead(200, { "Content-Type": "application/json" });
-      res.end(JSON.stringify(user));
-    }
-  } else if (url.startsWith("/user/") && method == "DELETE") {
-    const id = url.split("/")[2];
-    const userIndex = users.findIndex((user) => user.id == id);
-    if (userIndex == -1) {
-      res.writeHead(404, { "Content-Type": "application/json" });
-      res.end(JSON.stringify({ message: "User not found" }));
-      return;
-    } else {
-      users.splice(userIndex, 1);
-      res.writeHead(200, { "Content-Type": "application/json" });
-      res.end(JSON.stringify({ message: "User deleted successfully" }));
-    }
-  } else if (url.startsWith("/user/") && method == "PUT") {
-    const id = url.split("/")[2];
-    const userData = users.find((user) => user.id == id);
-    req.on("data", (chunk) => {
-      editData = JSON.parse(chunk);
-    });
+//       for (let i = 0; i < users.length; i++) {
+//         if (users[i].email == user.email) {
+//           res.writeHead(400, { "Content-Type": "application/json" });
+//           res.end(JSON.stringify({ message: "User already exists" }));
+//           return;
+//         }
+//       }
+//       if (name && email && password) {
+//         id++;
+//         user.id = id;
+//         users.push({ id, name, email, password });
+//         res.writeHead(200, { "Content-Type": "application/json" });
+//         res.end(JSON.stringify({ message: "User added successfully" }));
+//       } else {
+//         res.writeHead(400, { "Content-Type": "application/json" });
+//         res.end(JSON.stringify({ message: "Invalid user data" }));
+//       }
+//     });
+//   } else if (url.startsWith("/user/") && method == "GET") {
+//     const id = url.split("/")[2];
+//     console.log(id);
 
-    req.on("end", () => {
-      if (!userData) {
-        res.writeHead(404, { "Content-Type": "application/json" });
-        res.end(JSON.stringify({ message: "User not found" }));
-      } else {
-        let { name, email, password } = editData;
-        if (name) {
-          userData.name = name;
-        }
-        if (email) {
-          userData.email = email;
-        }
-        if (password) {
-          userData.password = password;
-        }
-        res.writeHead(200, { "Content-Type": "application/json" });
-        res.end(JSON.stringify(userData));
-      }
-    });
-  }
-});
+//     const user = users.find((user) => user.id == id);
+//     if (!user) {
+//       res.writeHead(404, { "Content-Type": "application/json" });
+//       res.end(JSON.stringify({ message: "User not found" }));
+//       return;
+//     } else {
+//       res.writeHead(200, { "Content-Type": "application/json" });
+//       res.end(JSON.stringify(user));
+//     }
+//   } else if (url.startsWith("/user/") && method == "DELETE") {
+//     const id = url.split("/")[2];
+//     const userIndex = users.findIndex((user) => user.id == id);
+//     if (userIndex == -1) {
+//       res.writeHead(404, { "Content-Type": "application/json" });
+//       res.end(JSON.stringify({ message: "User not found" }));
+//       return;
+//     } else {
+//       users.splice(userIndex, 1);
+//       res.writeHead(200, { "Content-Type": "application/json" });
+//       res.end(JSON.stringify({ message: "User deleted successfully" }));
+//     }
+//   } else if (url.startsWith("/user/") && method == "PUT") {
+//     const id = url.split("/")[2];
+//     const userData = users.find((user) => user.id == id);
+//     req.on("data", (chunk) => {
+//       editData = JSON.parse(chunk);
+//     });
 
-server.listen(3000, () => {
-  console.log("Server is running on port 3000");
-});
+//     req.on("end", () => {
+//       if (!userData) {
+//         res.writeHead(404, { "Content-Type": "application/json" });
+//         res.end(JSON.stringify({ message: "User not found" }));
+//       } else {
+//         let { name, email, password } = editData;
+//         if (name) {
+//           userData.name = name;
+//         }
+//         if (email) {
+//           userData.email = email;
+//         }
+//         if (password) {
+//           userData.password = password;
+//         }
+//         res.writeHead(200, { "Content-Type": "application/json" });
+//         res.end(JSON.stringify(userData));
+//       }
+//     });
+//   }
+// });
+
+// server.listen(3000, () => {
+//   console.log("Server is running on port 3000");
+// });
 //////////////////////////////////////////!
-
 
 // 1. What is the Node.js Event Loop? (0.5 Grade)
 
 // The Node.js Event Loop is a JavaScript event loop that is used to manage
 // and execute callbacks and events in a non-blocking manner.
 //////////////////////////////////////////!
-
 
 //! 2. What is Libuv and What Role Does It Play in Node.js? (0.5 Grade)
 
